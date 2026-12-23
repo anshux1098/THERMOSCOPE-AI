@@ -1,14 +1,15 @@
-# Secrets
+# Secrets & environment
 .env
+.env.*
 !.env.example
 
-# Virtual env
+# Python environments
 venv/
 .venv/
 ENV/
 env/
 
-# Python
+# Python build / cache
 __pycache__/
 *.py[cod]
 *$py.class
@@ -17,35 +18,48 @@ __pycache__/
 dist/
 build/
 .eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# Data - keep raw/processed but ignore large processed if needed (uncomment to ignore)
-# data/processed/
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/public/data/*.csv
 
-# OS
+# Local databases & runtime data (never commit raw/processed datasets)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.parquet
+
+# Trained model artifacts & experiment outputs
+backend/app/ml/models/
+backend/app/ml/experiments/
+artifacts/
+models/
+experiments/
+research/demo/output/
+
+# Notebooks
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Keep small real test fixtures tracked
+!tests/fixtures/
+!tests/fixtures/**
+
+# OS / IDE
 .DS_Store
 Thumbs.db
 *.log
-
-# IDE
 .vscode/
 .idea/
 .cursor/
 *.swp
 *.swo
-
-# Python test cache
-.pytest_cache/
-
-# Synthetic demo output (NEVER commit generated demo data)
-research/demo/output/
-
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb
-
-# Models (if you add ML artifacts later)
-# models/
-
-
-# Large OSM cache - generated locally, not stored in GitHub
-data/raw/osm/osm_industrial_sites.json
