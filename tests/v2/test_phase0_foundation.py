@@ -36,9 +36,9 @@ def test_version_and_cli(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_cli_placeholder_subcommand_returns_nonzero(capsys: pytest.CaptureFixture[str]) -> None:
-    rc = cli_main(["ingest"])
+    rc = cli_main(["features"])
     assert rc == 2
-    assert "ingest" in capsys.readouterr().err
+    assert "features" in capsys.readouterr().err
 
 
 def test_taxonomy_integrity() -> None:
