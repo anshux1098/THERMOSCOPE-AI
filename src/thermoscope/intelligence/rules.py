@@ -113,15 +113,17 @@ def rule_industrial_escalating_cluster(rec: dict[str, Any]) -> str | None:
     frp = _num(rec, "frp")
     bright = _num(rec, "bright_ti4")
     dense = (_num(rec, "count_industry_2km") or 0.0) >= 3.0
-    if d_ind is not None and d_ind <= INDUSTRY_FIRE_MAX_M and dense:
-        if (
-            rec.get("confidence") == "high"
-            and frp is not None
-            and frp >= 12.0
-            and bright is not None
-            and bright >= BRIGHT_ELEVATED_K
-        ):
-            return HotspotClass.INDUSTRIAL_FIRE.value
+    if (
+        d_ind is not None
+        and d_ind <= INDUSTRY_FIRE_MAX_M
+        and dense
+        and rec.get("confidence") == "high"
+        and frp is not None
+        and frp >= 12.0
+        and bright is not None
+        and bright >= BRIGHT_ELEVATED_K
+    ):
+        return HotspotClass.INDUSTRIAL_FIRE.value
     return ABSTAIN
 
 

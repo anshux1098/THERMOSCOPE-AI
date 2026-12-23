@@ -18,8 +18,8 @@ from typing import Any
 from thermoscope.core.logging import get_logger
 from thermoscope.core.taxonomy import (
     CLASS_SPEC_MAP,
-    HotspotClass,
     OSM_CATEGORIES,
+    HotspotClass,
     ReviewPriority,
     taxonomy_payload,
 )
