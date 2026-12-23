@@ -1,122 +1,139 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { PageKey, useAppState } from './hooks/useAppState';
-import NavBar from './components/NavBar';
-import Dashboard from './components/Dashboard';
-import Analytics from './components/Analytics';
-import DataTable from './components/DataTable';
-import Methodology from './components/Methodology';
-import Alerts from './components/Alerts';
-import Toast from './components/Toast';
-import SplashScreen from './components/SplashScreen';
-import { alertCounts, buildAlerts } from './services/alerts';
+import { useEffect, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from './api/client';
+import { useConsoleStore } from './store/useConsoleStore';
+import { TopBar } from './components/shell/TopBar';
+import { CommandSearch } from './components/shell/CommandSearch';
+import { SettingsPopover } from './components/shell/SettingsPopover';
+import { ThermalMap } from './components/map/ThermalMap';
+import { TimelineBar } from './components/map/TimelineBar';
+import { SyncedCharts } from './components/map/SyncedCharts';
+import { buildTimeSlots } from './components/map/timeBuckets';
+import { ToastOverlay } from './components/ui/primitives';
+import { MapRightRail } from './views/MapRightRail';
+import { KeyDetectionsColumn } from './views/KeyDetectionsColumn';
+import { ReviewQueueView } from './views/ReviewQueueView';
+import { AnalyticsView } from './views/AnalyticsView';
+import { BenchmarksView } from './views/BenchmarksView';
+import { ExplorerView } from './views/ExplorerView';
 
 export default function App() {
-  const state = useAppState();
-  const {
-    hotspots,
-    activePage,
-    setActivePage,
-    setSelectedId,
-    toastMessage,
-    toastVisible,
-    toastType,
-    setSelectedIds,
-    showToast,
-  } = state;
+  const activeMode = useConsoleStore((s) => s.activeMode);
+  const selectedId = useConsoleStore((s) => s.selectedId);
+  const filterLabels = useConsoleStore((s) => s.filterLabels);
+  const setPlayheadIndex = useConsoleStore((s) => s.setPlayheadIndex);
+  const toast = useConsoleStore((s) => s.toast);
+  const clearToast = useConsoleStore((s) => s.clearToast);
 
-  const [splashVisible, setSplashVisible] = useState(true);
+  const healthQuery = useQuery({
+    queryKey: ['health'],
+    queryFn: api.health,
+    refetchInterval: 30_000,
+  });
+
+  const taxonomyQuery = useQuery({
+    queryKey: ['taxonomy'],
+    queryFn: api.taxonomy,
+    staleTime: Infinity,
+  });
+
+  const statsQuery = useQuery({
+    queryKey: ['stats'],
+    queryFn: api.stats,
+    refetchInterval: 60_000,
+  });
+
+  const benchmarksQuery = useQuery({
+    queryKey: ['benchmarks'],
+    queryFn: api.benchmarks,
+    staleTime: 60_000,
+  });
+
+  const geojsonQuery = useQuery({
+    queryKey: ['hotspots-geojson', filterLabels],
+    queryFn: () =>
+      api.hotspotsGeoJSON({
+        labels: filterLabels.length ? filterLabels : undefined,
+      }),
+  });
+
+  const detailQuery = useQuery({
+    queryKey: ['hotspot-detail', selectedId],
+    queryFn: () => api.hotspotDetail(selectedId!),
+    enabled: selectedId !== null,
+  });
+
+  const features = useMemo(() => geojsonQuery.data?.features ?? [], [geojsonQuery.data]);
+  const timeSlots = useMemo(() => buildTimeSlots(features), [features]);
+
+  // Default playhead to latest acquisition window so full dataset shows initially
   useEffect(() => {
-    const t = window.setTimeout(() => setSplashVisible(false), 800);
+    if (timeSlots.length > 0) {
+      setPlayheadIndex(timeSlots.length - 1);
+    }
+  }, [timeSlots.length, setPlayheadIndex]);
+
+  // Auto-dismiss dark toast after 4s (PDF Section 9)
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(clearToast, 4000);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [toast, clearToast]);
 
-  const [pendingFlyTo, setPendingFlyTo] = useState<number | null>(null);
+  const shellClass =
+    activeMode === 'map'
+      ? 'console-shell-map'
+      : activeMode === 'review'
+        ? 'console-shell-review'
+        : 'console-shell-full';
 
-  /** From DataTable / Analytics: open the hotspot on the Dashboard map. */
-  const handleViewOnMap = useCallback(
-    (index: number) => {
-      setSelectedId(index);
-      setPendingFlyTo(index);
-      setActivePage('dashboard');
-    },
-    [setSelectedId, setActivePage],
-  );
-
-  const toggleSelectAll = useCallback(
-    (indices: number[]) => {
-      setSelectedIds((prev) => {
-        const next = new Set(prev);
-        const allIn = indices.every((i) => next.has(i));
-        if (allIn) indices.forEach((i) => next.delete(i));
-        else indices.forEach((i) => next.add(i));
-        return next;
-      });
-    },
-    [setSelectedIds],
-  );
-
-  const clearSelection = useCallback(() => setSelectedIds(new Set()), [setSelectedIds]);
-
-  const liveAlertCount = useMemo(() => {
-    const live = buildAlerts(state.hotspots).filter((a) => {
-      const h = state.hotspots[a.hotspotIndex];
-      return h && !state.dismissedIds.has(h.id);
-    });
-    return alertCounts(live).critical;
-  }, [state.hotspots, state.dismissedIds]);
-
-  // ESC clears panel selection
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedId(null);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [setSelectedId]);
-
-  const page: PageKey = activePage;
+  const reviewBadgeCount =
+    (statsQuery.data?.by_priority?.p1_urgent ?? 0) +
+    (statsQuery.data?.by_priority?.p2_high ?? 0);
 
   return (
-    <div className="h-full flex flex-col bg-[#f8fafc] dark:bg-slate-900 text-slate-900 dark:text-slate-100">
-      <SplashScreen visible={splashVisible} />
-      <NavBar activePage={page} setActivePage={setActivePage} alertCount={liveAlertCount} />
+    <div className={`${shellClass} bg-canvas text-ink`}>
+      <TopBar
+        stats={statsQuery.data}
+        health={healthQuery.data}
+        reviewCount={reviewBadgeCount}
+      />
 
-      <div key={page} className="flex-1 flex flex-col min-h-0 page-enter">
-        {page === 'dashboard' && (
-          <Dashboard
-            appState={state}
-            pendingFlyTo={pendingFlyTo}
-            clearPendingFlyTo={() => setPendingFlyTo(null)}
-          />
-        )}
-        {page === 'analytics' && (
-          <Analytics
-            hotspots={hotspots}
-            isLoading={state.isLoading}
-            selectedIds={state.selectedIds}
-            toggleSelectAllVisible={toggleSelectAll}
-            clearSelection={clearSelection}
-            onViewOnMap={handleViewOnMap}
-            showToast={showToast}
-          />
-        )}
-        {page === 'data-table' && (
-          <DataTable hotspots={hotspots} onViewOnMap={handleViewOnMap} showToast={showToast} />
-        )}
-        {page === 'methodology' && <Methodology />}
-        {page === 'alerts' && (
-          <Alerts
-            hotspots={hotspots}
-            dismissedIds={state.dismissedIds}
-            onDismiss={state.dismissAlert}
-            onViewOnMap={handleViewOnMap}
-          />
-        )}
-      </div>
+      {activeMode === 'map' && (
+        <>
+          <div style={{ gridArea: 'map' }} className="relative min-w-0 min-h-0">
+            <ThermalMap features={features} timeSlots={timeSlots} />
+          </div>
+          <TimelineBar slots={timeSlots} />
+          <SyncedCharts slots={timeSlots} />
+          <KeyDetectionsColumn features={features} timeSlots={timeSlots} />
+          <MapRightRail detail={detailQuery.data} taxonomy={taxonomyQuery.data} />
+        </>
+      )}
 
-      <Toast message={toastMessage} visible={toastVisible} type={toastType} />
+      {activeMode === 'review' && (
+        <ReviewQueueView
+          taxonomy={taxonomyQuery.data}
+          mapSlot={<ThermalMap features={features} timeSlots={timeSlots} compactHud />}
+        />
+      )}
+
+      {activeMode === 'analytics' && (
+        <AnalyticsView stats={statsQuery.data} taxonomy={taxonomyQuery.data} />
+      )}
+
+      {activeMode === 'benchmarks' && (
+        <BenchmarksView benchmarks={benchmarksQuery.data} taxonomy={taxonomyQuery.data} />
+      )}
+
+      {activeMode === 'explorer' && <ExplorerView taxonomy={taxonomyQuery.data} />}
+
+      <CommandSearch />
+      <SettingsPopover />
+
+      {toast && (
+        <ToastOverlay message={toast.message} tone={toast.tone} onClose={clearToast} />
+      )}
     </div>
   );
 }
