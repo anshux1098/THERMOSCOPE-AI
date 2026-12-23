@@ -1,0 +1,378 @@
+[
+  {
+    "id": 366770716,
+    "osm_type": "node",
+    "lat": 12.9985296,
+    "lon": 80.2048273,
+    "tags": {
+      "landuse": "commercial",
+      "man_made": "works",
+      "name": "eZee Bags"
+    },
+    "site_type": "factory",
+    "name": "eZee Bags",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 560307775,
+    "osm_type": "node",
+    "lat": 12.9459345,
+    "lon": 80.1389696,
+    "tags": {
+      "man_made": "works",
+      "name": "vinayaga"
+    },
+    "site_type": "factory",
+    "name": "vinayaga",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 836369109,
+    "osm_type": "node",
+    "lat": 13.3087906,
+    "lon": 76.9460187,
+    "tags": {
+      "man_made": "works",
+      "name": "Shankar Oil Industries"
+    },
+    "site_type": "factory",
+    "name": "Shankar Oil Industries",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 836369161,
+    "osm_type": "node",
+    "lat": 13.3085112,
+    "lon": 76.9457575,
+    "tags": {
+      "man_made": "works",
+      "name": "Kiran Industries"
+    },
+    "site_type": "factory",
+    "name": "Kiran Industries",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 459464848,
+    "osm_type": "node",
+    "lat": 12.8490337,
+    "lon": 77.6631347,
+    "tags": {
+      "landuse": "industrial",
+      "name": "Yokogowa Blue Star"
+    },
+    "site_type": "industrial_zone",
+    "name": "Yokogowa Blue Star",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 459489322,
+    "osm_type": "node",
+    "lat": 12.8409584,
+    "lon": 77.6636503,
+    "tags": {
+      "landuse": "industrial",
+      "name": "Flextronics",
+      "office": "company",
+      "wheelchair": "yes"
+    },
+    "site_type": "industrial_zone",
+    "name": "Flextronics",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 598947927,
+    "osm_type": "node",
+    "lat": 13.0393856,
+    "lon": 77.5537217,
+    "tags": {
+      "landuse": "industrial",
+      "name": "Jagadish Kara Condiments"
+    },
+    "site_type": "industrial_zone",
+    "name": "Jagadish Kara Condiments",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 598963087,
+    "osm_type": "node",
+    "lat": 13.0265319,
+    "lon": 77.5342651,
+    "tags": {
+      "landuse": "industrial",
+      "name": "Indian Bureau of Mines"
+    },
+    "site_type": "industrial_zone",
+    "name": "Indian Bureau of Mines",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 6547533986,
+    "osm_type": "node",
+    "lat": 15.9750092,
+    "lon": 79.9681565,
+    "tags": {
+      "description": "Mini Hydro power plant",
+      "plant:method": "run-of-the-river",
+      "plant:source": "hydro",
+      "power": "plant"
+    },
+    "site_type": "power_plant",
+    "name": "",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 25850550,
+    "osm_type": "way",
+    "lat": 13.2823822,
+    "lon": 80.310264,
+    "tags": {
+      "landuse": "construction",
+      "name": "Ennore SEZ Super Critical Thermal Power Project (Vayalur)",
+      "power": "plant",
+      "source": "https://www.gem.wiki/Ennore_SEZ_Super_Critical_Thermal_Power_Project_(Vayalur)"
+    },
+    "site_type": "power_plant",
+    "name": "Ennore SEZ Super Critical Thermal Power Project (Vayalur)",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 28342737,
+    "osm_type": "way",
+    "lat": 13.0981662,
+    "lon": 80.2697294,
+    "tags": {
+      "landuse": "industrial",
+      "name": "Basin Bridge Gas Turbine Power Station",
+      "operator": "Tamil Nadu State Electricity Board",
+      "plant:method": "combustion",
+      "plant:output:electricity": "120 MW",
+      "plant:source": "oil",
+      "power": "plant",
+      "source": "http://www.tangedco.gov.in/linkpdf/bbgtps.pdf",
+      "wikidata": "Q17049596"
+    },
+    "site_type": "power_plant",
+    "name": "Basin Bridge Gas Turbine Power Station",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 30738573,
+    "osm_type": "way",
+    "lat": 13.1995006,
+    "lon": 80.3094811,
+    "tags": {
+      "generator:method": "combustion",
+      "landuse": "industrial",
+      "name": "Ennore Thermal Power Station",
+      "name:ml": "\u0d0e\u0d23\u0d4d\u0d23\u0d42\u0d7c \u0d24\u0d3e\u0d2a\u0d35\u0d48\u0d26\u0d4d\u0d2f\u0d41\u0d24 \u0d28\u0d3f\u0d32\u0d2f\u0d02",
+      "name:ta": "\u0b8e\u0ba3\u0bcd\u0ba3\u0bc2\u0bb0\u0bcd \u0b85\u0ba9\u0bb2\u0bcd \u0bae\u0bbf\u0ba9\u0bcd \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0bae\u0bcd",
+      "operator": "Tamil Nadu Generation and Distribution Corporation",
+      "plant:method": "combustion",
+      "plant:output:electricity": "450 MW",
+      "plant:source": "coal",
+      "power": "plant",
+      "source": "https://www.gem.wiki/Ennore_Thermal_Power_Station",
+      "wikidata": "Q5379238"
+    },
+    "site_type": "power_plant",
+    "name": "Ennore Thermal Power Station",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 102565505,
+    "osm_type": "way",
+    "lat": 13.1741056,
+    "lon": 80.2749395,
+    "tags": {
+      "chemical": "refinery",
+      "industrial": "refinery",
+      "landuse": "industrial",
+      "name": "CPCL Refinery"
+    },
+    "site_type": "refinery",
+    "name": "CPCL Refinery",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 206504600,
+    "osm_type": "way",
+    "lat": 16.5015147,
+    "lon": 81.8956872,
+    "tags": {
+      "industrial": "refinery",
+      "landuse": "industrial",
+      "name": "ONGC Tatipaka Refinery"
+    },
+    "site_type": "refinery",
+    "name": "ONGC Tatipaka Refinery",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 280178624,
+    "osm_type": "way",
+    "lat": 17.6942443,
+    "lon": 83.2446265,
+    "tags": {
+      "addr:city": "visakhapatnam",
+      "addr:street": "Malkapuram",
+      "industrial": "refinery",
+      "landuse": "industrial",
+      "name": "Hindustan Petroleum Corporation Limited",
+      "wikidata": "Q1619375",
+      "wikipedia": "en:Hindustan Petroleum"
+    },
+    "site_type": "refinery",
+    "name": "Hindustan Petroleum Corporation Limited",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 396383136,
+    "osm_type": "way",
+    "lat": 16.4866879,
+    "lon": 82.0889511,
+    "tags": {
+      "industrial": "refinery",
+      "landuse": "industrial",
+      "name": "Cairn Refinery"
+    },
+    "site_type": "refinery",
+    "name": "Cairn Refinery",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 318619677,
+    "osm_type": "way",
+    "lat": 17.4620984,
+    "lon": 78.7138386,
+    "tags": {
+      "alt_name": "HPCL",
+      "industrial": "oil",
+      "landuse": "industrial",
+      "name": "Hindusthan Petroleum Corporation Limited"
+    },
+    "site_type": "oil_gas",
+    "name": "Hindusthan Petroleum Corporation Limited",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 1080517242,
+    "osm_type": "way",
+    "lat": 17.1884747,
+    "lon": 81.6767343,
+    "tags": {
+      "industrial": "oil",
+      "landuse": "industrial",
+      "name": "HP Petrol"
+    },
+    "site_type": "oil_gas",
+    "name": "HP Petrol",
+    "state": "andhra_pradesh"
+  },
+  {
+    "id": 714363301,
+    "osm_type": "way",
+    "lat": 27.2444383,
+    "lon": 94.9285315,
+    "tags": {
+      "industrial": "oil",
+      "landuse": "industrial"
+    },
+    "site_type": "oil_gas",
+    "name": "",
+    "state": "assam"
+  },
+  {
+    "id": 714384958,
+    "osm_type": "way",
+    "lat": 27.2595725,
+    "lon": 94.9746612,
+    "tags": {
+      "industrial": "oil",
+      "landuse": "industrial"
+    },
+    "site_type": "oil_gas",
+    "name": "",
+    "state": "assam"
+  },
+  {
+    "id": 2621900848,
+    "name": "Saw mill",
+    "category": "forest",
+    "lat": 12.2126527,
+    "lon": 76.3882878,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 3262581169,
+    "name": "Pattavayal Forest Reserve",
+    "category": "forest",
+    "lat": 11.5890076,
+    "lon": 76.3603462,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 4829744722,
+    "name": "forest",
+    "category": "forest",
+    "lat": 9.1694468,
+    "lon": 76.5021199,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 5157858338,
+    "name": "Malaiyalam Reserved Forest",
+    "category": "forest",
+    "lat": 12.6084693,
+    "lon": 78.9895963,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 5174537770,
+    "name": "Idamalakkad",
+    "category": "forest",
+    "lat": 10.645245,
+    "lon": 76.4795946,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 1646573894,
+    "name": "agriculture",
+    "category": "agriculture",
+    "lat": 12.2766184,
+    "lon": 76.8827518,
+    "state": "tamil_nadu"
+  },
+  {
+    "id": 2714147969,
+    "name": "grass agriculture",
+    "category": "agriculture",
+    "lat": 17.5239848,
+    "lon": 78.5101363,
+    "state": "karnataka"
+  },
+  {
+    "id": 10766264552,
+    "name": "agriculture",
+    "category": "agriculture",
+    "lat": 11.8352297,
+    "lon": 75.9057588,
+    "state": "karnataka"
+  },
+  {
+    "id": 19854213,
+    "name": "agriculture",
+    "category": "agriculture",
+    "lat": 14.8809695,
+    "lon": 74.1953151,
+    "state": "karnataka"
+  },
+  {
+    "id": 35933166,
+    "name": "Premier Garden",
+    "category": "agriculture",
+    "lat": 13.0598563,
+    "lon": 77.6619616,
+    "state": "karnataka"
+  }
+]
