@@ -35,10 +35,10 @@ def test_version_and_cli(capsys: pytest.CaptureFixture[str]) -> None:
     assert out == f"thermoscope-ai {__version__}"
 
 
-def test_cli_placeholder_subcommand_returns_nonzero(capsys: pytest.CaptureFixture[str]) -> None:
-    rc = cli_main(["serve"])
-    assert rc == 2
-    assert "serve" in capsys.readouterr().err
+def test_cli_unknown_subcommand_exits_nonzero() -> None:
+    with pytest.raises(SystemExit) as exc:
+        cli_main(["nonexistent-command"])
+    assert exc.value.code == 2
 
 
 def test_taxonomy_integrity() -> None:

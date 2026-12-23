@@ -109,7 +109,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_eval = sub.add_parser("eval", help="Audit tightened rules, risk severity, and review priorities.")
     p_eval.add_argument("--features", type=Path, required=True)
 
-    sub.add_parser("serve", help="Run the FastAPI server (Phase 3).")
+    p_serve = sub.add_parser("serve", help="Run the FastAPI v2 server.")
+    p_serve.add_argument("--host", default="0.0.0.0")
+    p_serve.add_argument("--port", type=int, default=8000)
+    p_serve.add_argument("--reload", action="store_true")
     return parser
 
 
@@ -245,6 +248,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _handle_train(args)
     if args.command == "eval":
         return _handle_eval(args)
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run(
+            "thermoscope.api.main:app",
+            host=args.host,
+            port=args.port,
+            reload=args.reload,
+        )
+        return 0
 
     print(
         f"Command '{args.command}' is registered and will be implemented in an upcoming phase.",
